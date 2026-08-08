@@ -95,34 +95,72 @@ body {
 
 #openBtn {
     border: 1px solid #d5a742;
-    background: rgba(255, 255, 255, 0.03);
-    color: #ffe9a3;
+
+    background: linear-gradient(
+        135deg,
+        #c58b2a,
+        #f0d98a,
+        #c58b2a
+    );
+
+    color: #080808;
+
     padding: 16px 35px;
     border-radius: 50px;
+
     font-size: 15px;
+    font-weight: 900;
+
     letter-spacing: 3px;
+
     cursor: pointer;
     transition: 0.4s ease;
-    box-shadow: 0 0 20px rgba(212, 165, 55, 0.15);
+
+    box-shadow:
+        0 0 20px rgba(212, 165, 55, 0.35),
+        0 0 40px rgba(212, 165, 55, 0.15);
 }
 
 #openBtn:hover {
-    background: #d5a742;
-    color: #080808;
+    background: linear-gradient(
+        135deg,
+        #f0d98a,
+        #fff2b0,
+        #d6a63a
+    );
+
+    color: #000;
+
     transform: scale(1.06);
-    box-shadow: 0 0 35px rgba(212, 165, 55, 0.6);
+
+    box-shadow:
+        0 0 30px rgba(240, 217, 138, 0.7),
+        0 0 55px rgba(212, 165, 55, 0.4);
 }
 
 /* BIRTHDAY SCREEN */
 
+/* =========================================
+   BIRTHDAY BOY TOP SECTION
+========================================= */
+
 #birthdayScreen {
+    position: relative;
+    min-height: 100vh;
+
     background:
-        radial-gradient(
-            circle at center,
-            #28100f 0%,
-            #100607 45%,
-            #020202 100%
-        );
+        linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0.20),
+            rgba(0, 0, 0, 0.75)
+        ),
+        url("assets/images/birthday-boy.jpg");
+
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+
+    color: white;
 }
 
 #birthdayScreen::before {
@@ -276,6 +314,23 @@ body {
     #introTitle {
         letter-spacing: 3px;
     }
+
+    #introTitle span {
+    display: block;
+}
+
+#introTitle span:first-child {
+    font-size: 1.2em;
+    letter-spacing: 8px;
+}
+
+#introTitle span:nth-child(2) {
+    font-size: 1em;
+}
+
+#introTitle span:nth-child(3) {
+    font-size: 1em;
+}
 
     #introText {
         font-size: 15px;
@@ -566,10 +621,24 @@ body {
 .memoryCard {
     height: 280px;
     overflow: hidden;
+
     border-radius: 18px;
-    border: 1px solid rgba(255, 215, 120, 0.25);
+
+    border: 3px solid #d8b25c;
+
     box-shadow:
-        0 15px 40px rgba(0, 0, 0, 0.5);
+        0 0 0 2px rgba(255, 240, 168, 0.25),
+        0 0 18px rgba(216, 178, 92, 0.35),
+        0 15px 40px rgba(0, 0, 0, 0.6);
+
+    background: linear-gradient(
+        135deg,
+        #8f6925,
+        #fff0a8,
+        #c9a24a,
+        #8f6925
+    );
+
     transition: 0.5s ease;
 }
 
@@ -1410,8 +1479,8 @@ body {
     right: 20px;
     bottom: 20px;
 
-    width: 52px;
-    height: 52px;
+    width: 30px;
+    height: 30px;
 
     border-radius: 50%;
     border: 1px solid rgba(255, 215, 120, 0.5);
@@ -1444,13 +1513,13 @@ body {
 @media (max-width: 600px) {
 
     #musicToggle {
-        right: 15px;
-        bottom: 15px;
+        right: 8px;
+        bottom: 10px;
 
-        width: 46px;
-        height: 46px;
+        width: 30px;
+        height: 30px;
 
-        font-size: 19px;
+        font-size: 18px;
     }
 }
 /* =========================================
@@ -1809,7 +1878,7 @@ html {
 
     pointer-events: none;
 
-    bottom: -30px;
+    bottom: 20px;
 
     mix-blend-mode: screen;
 
@@ -1821,7 +1890,7 @@ html {
 /* LEFT FIRECRACKER */
 
 .firecrackerLeft {
-    left: -25px;
+    left: -50px;
 
     transform: scaleX(-1);
 
@@ -1831,7 +1900,7 @@ html {
 /* RIGHT FIRECRACKER */
 
 .firecrackerRight {
-    right: -25px;
+    right: -50px;
 
     transform-origin: bottom center;
 }
@@ -1844,7 +1913,7 @@ html {
         width: 170px;
         height: 330px;
 
-        bottom: -15px;
+        bottom: 40px;
     }
 
     .firecrackerLeft {
@@ -1854,4 +1923,166 @@ html {
     .firecrackerRight {
         right: -35px;
     }
+}
+/* =========================================
+   FRIEND NAME - PREMIUM FONT
+========================================= */
+
+.friendName {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-weight: 900;
+    font-size: clamp(3.5rem, 12vw, 7rem);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+
+    color: #063251;
+
+    text-shadow:
+        0 0 8px rgba(255, 255, 255, 0.9),
+        0 0 20px rgba(255, 215, 106, 0.8),
+        0 0 40px rgba(255, 190, 60, 0.5);
+
+    margin: 10px 0 20px;
+
+    position: relative;
+    z-index: 5;
+}
+.cake img {
+    width: 150px;
+}
+
+.finalCake img {
+    width: 180px;
+}
+/* =========================================
+   LAST PAGE FIRECRACKERS
+========================================= */
+
+.lastPageFireworks .firecracker {
+    bottom: 40px;
+}
+
+.lastPageFireworks .firecrackerLeft {
+    left: -25px;
+}
+
+.lastPageFireworks .firecrackerRight {
+    right: -25px;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .lastPageFireworks .firecracker {
+        bottom: 150px;
+    }
+
+    .lastPageFireworks .firecrackerLeft {
+        left: -35px;
+    }
+
+    .lastPageFireworks .firecrackerRight {
+        right: -35px;
+    }
+}
+.giftBox img {
+    width: 220px;
+    height: auto;
+    display: block;
+    margin: auto;
+}
+@media (max-width: 600px) {
+
+    #birthdayScreen {
+        background-position: center top;
+    }
+}
+/* =========================================
+   BIRTHDAY PHOTO - FINAL POSITION
+========================================= */
+
+.birthdayContent {
+    position: relative;
+    top: -55px;
+}
+
+/* Small text */
+.smallText {
+    margin-bottom: 5px;
+}
+
+/* HAPPY BIRTHDAY */
+.birthdayContent h1 {
+    margin-top: 0;
+    margin-bottom: 0;
+    line-height: 0.95;
+}
+
+/* PRAMOD */
+#friendName {
+    margin-top: 5px;
+    margin-bottom: 0;
+    position: relative;
+    top: -3px;
+}
+
+/* CAKE - move DOWN */
+.cake {
+    position: relative;
+    top: 35px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+/* Bottom message */
+#typingText {
+    position: relative;
+    top: 30px;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .birthdayContent {
+        top: 50px;
+    }
+
+    .smallText {
+        margin-bottom: 5px;
+    }
+
+    .birthdayContent h1 {
+        line-height: 1;
+    }
+
+    #friendName {
+        margin-top: 4px;
+        top: 90px;
+    }
+
+    .cake {
+        top: 55px;
+        margin-top: 5px;
+    }
+
+    #typingText {
+        top: 30px;
+    }
+}
+/* Move HAPPY BIRTHDAY down */
+
+.birthdayContent h1 {
+    position: relative;
+    top: 68px;
+}
+
+.smallText {
+    position: relative;
+    top: -160px;
 }

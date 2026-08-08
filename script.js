@@ -35,13 +35,14 @@ musicToggle.addEventListener("click", () => {
 
     } else {
 
-        backgroundMusic.play().catch(() => {});
+    backgroundMusic.play().then(() => {
 
         musicToggle.textContent = "🎵";
-
         musicPlaying = true;
 
-    }
+    }).catch(() => {});
+
+}
 
 });
 
@@ -52,7 +53,13 @@ musicToggle.addEventListener("click", () => {
 
 openBtn.addEventListener("click", () => {
 
-    backgroundMusic.play().catch(() => {});
+    backgroundMusic.play().then(() => {
+
+    musicPlaying = true;
+    musicToggle.textContent = "🎵";
+
+}).catch(() => {});
+
 
     introScreen.classList.add("opening");
 
@@ -162,7 +169,7 @@ revealElements.forEach((element) => {
 });
 
 /* =========================================
-   VIDEO AUTO PLAY ON SCROLL
+   VIDEO AUTO PLAY / PAUSE ON SCROLL
 ========================================= */
 
 const memoryVideo =
@@ -177,11 +184,18 @@ const videoObserver =
 
             entries.forEach((entry) => {
 
-                if (entry.isIntersecting) {
+                const visiblePercent =
+                    entry.intersectionRatio * 100;
+
+                /* PLAY when 90% visible */
+                if (visiblePercent >= 90) {
 
                     memoryVideo.play().catch(() => {});
 
-                } else {
+                }
+
+                /* PAUSE only when below 70% */
+                else if (visiblePercent < 70) {
 
                     memoryVideo.pause();
 
@@ -191,7 +205,12 @@ const videoObserver =
 
         },
         {
-            threshold: 0.6
+            threshold: [
+                0,
+                0.7,
+                0.9,
+                1
+            ]
         }
     );
 
@@ -232,3 +251,90 @@ const voiceObserver =
     );
 
 voiceObserver.observe(voiceSection);
+
+/* =========================================
+   MEDIA AUDIO PRIORITY
+   VIDEO / VOICE OVER
+========================================= */
+
+function pauseBackgroundMusic() {
+
+    if (
+        backgroundMusic &&
+        !backgroundMusic.paused
+    ) {
+        backgroundMusic.pause();
+    }
+}
+
+
+function resumeBackgroundMusic() {
+
+    if (
+        backgroundMusic &&
+        musicPlaying &&
+        backgroundMusic.paused
+    ) {
+
+        backgroundMusic.play().catch(() => {});
+
+    }
+}
+
+
+/* =========================
+   VIDEO AUDIO CONTROL
+========================= */
+
+if (memoryVideo) {
+
+    memoryVideo.addEventListener("play", () => {
+
+        pauseBackgroundMusic();
+
+    });
+
+
+    memoryVideo.addEventListener("pause", () => {
+
+        resumeBackgroundMusic();
+
+    });
+
+
+    memoryVideo.addEventListener("ended", () => {
+
+        resumeBackgroundMusic();
+
+    });
+
+}
+
+
+/* =========================
+   VOICE AUDIO CONTROL
+========================= */
+
+if (voiceMessage) {
+
+    voiceMessage.addEventListener("play", () => {
+
+        pauseBackgroundMusic();
+
+    });
+
+
+    voiceMessage.addEventListener("pause", () => {
+
+        resumeBackgroundMusic();
+
+    });
+
+
+    voiceMessage.addEventListener("ended", () => {
+
+        resumeBackgroundMusic();
+
+    });
+
+}
