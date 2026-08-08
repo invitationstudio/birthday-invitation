@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Birthday Surprise 🎂</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- MUSIC CONTROL -->
+
+<button id="musicToggle" aria-label="Toggle Music">
+    🎵
+</button>
+
+    <!-- =====================================
+         CINEMATIC INTRO
+    ====================================== -->
+
+<audio id="backgroundMusic" loop>
+    <source src="assets/music/birthday.mp3" type="audio/mpeg">
+</audio>
+
+    <section id="introScreen" class="screen">
+
+        <div class="introContent">
+
+            <div class="giftBox">
+                🎁
+            </div>
+
+            <h1 id="introTitle">
+                A Special Surprise
+            </h1>
+
+            <p id="introText">
+                Something beautiful is waiting for you...
+            </p>
+
+            <button id="openBtn">
+                OPEN YOUR SURPRISE
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- =====================================
+         BIRTHDAY SURPRISE
+    ====================================== -->
+
+    <section id="birthdayScreen" class="screen hidden">
+
+        <div class="shooting-star"></div>
+        <div class="shooting-star star2"></div>
+        <div class="shooting-star star3"></div>
+
+        <div class="realFireworks">
+
+    <video class="firecracker firecrackerLeft"
+           autoplay
+           muted
+           playsinline
+           loop>
+        <source src="assets/videos/firework-alpha.webm" type="video/webm">
+    </video>
+
+    <video class="firecracker firecrackerRight"
+           autoplay
+           muted
+           playsinline
+           loop>
+        <source src="assets/videos/firework-alpha.webm" type="video/webm">
+    </video>
+
+</div>
+
+        <div class="fireworks">
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+        <div class="birthdayContent">
+
+            <div class="balloons">
+                🎈 🎈 🎈
+            </div>
+
+            <p class="smallText">
+                TODAY IS YOUR SPECIAL DAY
+            </p>
+
+            <h1>
+                HAPPY BIRTHDAY
+            </h1>
+
+            <h2 id="friendName">
+    PRAMOD
+</h2>
+
+            <div class="cake">
+                🎂
+            </div>
+
+            <p id="typingText"></p>
+
+        </div>
+
+    </section>
+
+    <!-- =========================================
+     MEMORIES GALLERY
+========================================= -->
+
+<section id="memoriesSection">
+
+    <div class="sectionContent">
+
+        <p class="sectionLabel">
+            OUR MEMORIES
+        </p>
+
+        <h2>
+            Moments We'll Never Forget
+        </h2>
+
+        <div class="memoryGallery">
+
+            <div class="memoryCard">
+                <img src="assets/images/memory1.jpg" alt="Memory 1">
+            </div>
+
+            <div class="memoryCard">
+                <img src="assets/images/memory2.jpg" alt="Memory 2">
+            </div>
+
+            <div class="memoryCard">
+                <img src="assets/images/memory3.jpg" alt="Memory 3">
+            </div>
+
+            <div class="memoryCard">
+                <img src="assets/images/memory4.jpg" alt="Memory 4">
+            </div>
+
+            <div class="memoryCard">
+                <img src="assets/images/memory5.jpg" alt="Memory 5">
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================
+     VIDEO MEMORIES
+========================================= -->
+
+<section id="videoSection">
+
+    <div class="videoContent">
+
+        <p class="sectionLabel">
+            VIDEO MEMORIES
+        </p>
+
+        <h2>
+            Our Story In Motion
+        </h2>
+
+        <div class="videoFrame">
+
+            <video
+    id="memoryVideo"
+    controls
+    playsinline
+    muted
+    preload="metadata">
+
+                <source
+                    src="assets/videos/memory.mp4"
+                    type="video/mp4">
+
+                Your browser does not support video.
+            </video>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================
+     VOICE MESSAGE
+========================================= -->
+
+<section id="voiceSection">
+
+    <div class="voiceContent">
+
+        <p class="sectionLabel">
+            A MESSAGE FROM ME
+        </p>
+
+        <h2>
+            Just For You ❤️
+        </h2>
+
+        <p class="voiceIntro">
+            काही गोष्टी शब्दात सांगता येत नाहीत...
+            म्हणून हा छोटासा voice message तुझ्यासाठी.
+        </p>
+
+        <div class="voicePlayer">
+
+            <div class="voiceIcon">
+                🎙️
+            </div>
+
+            <audio id="voiceMessage" controls>
+                <source
+                    src="assets/voice.mp3"
+                    type="audio/mpeg">
+
+                Your browser does not support audio.
+            </audio>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================
+     EMOTIONAL BIRTHDAY LETTER
+========================================= -->
+
+<section id="letterSection">
+
+    <div class="letterContent">
+
+        <p class="sectionLabel">
+            FROM MY HEART
+        </p>
+
+        <h2>
+            A Letter For You 💌
+        </h2>
+
+        <div class="letterCard">
+
+            <p>
+                Dear Best Friend,
+            </p>
+
+            <p>
+                आज तुझा birthday आहे, पण खरं सांगायचं तर
+                आजचा दिवस माझ्यासाठीही खूप special आहे.
+            </p>
+
+            <p>
+                कारण माझ्या आयुष्यात तुझ्यासारखा मित्र आहे.
+                आपण एकत्र घालवलेला प्रत्येक क्षण,
+                प्रत्येक हसू आणि प्रत्येक आठवण माझ्यासाठी
+                खूप precious आहे.
+            </p>
+
+            <p>
+                आयुष्य कितीही बदललं, कितीही वेळ गेला,
+                तरी आपली friendship अशीच कायम राहावी
+                हीच मनापासून इच्छा आहे.
+            </p>
+
+            <p>
+                तुझ्या आयुष्यात नेहमी happiness,
+                success आणि beautiful moments असावेत.
+            </p>
+
+            <p class="letterEnding">
+                Happy Birthday ❤️<br>
+                Always Stay Amazing.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================
+     BEST FRIEND AWARD
+========================================= -->
+
+<section id="awardSection">
+
+    <div class="awardContent">
+
+        <p class="sectionLabel">
+            OFFICIALLY AWARDED
+        </p>
+
+        <div class="awardTrophy">
+            🏆
+        </div>
+
+        <h2>
+            BEST FRIEND
+        </h2>
+
+        <p class="awardName">
+            THE ONE & ONLY
+        </p>
+
+        <div class="awardLine"></div>
+
+        <p class="awardText">
+            For being there through the good days,
+            crazy days, unforgettable moments
+            and everything in between.
+        </p>
+
+        <div class="awardBadge">
+            ★ BEST FRIEND EVER ★
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================
+     FINAL SURPRISE
+========================================= -->
+
+<section id="finalSection">
+
+    <div class="realFireworks">
+
+    <video class="firecracker firecrackerLeft"
+           autoplay
+           muted
+           playsinline
+           loop>
+        <source src="assets/videos/firework-alpha.webm" type="video/webm">
+    </video>
+
+    <video class="firecracker firecrackerRight"
+           autoplay
+           muted
+           playsinline
+           loop>
+        <source src="assets/videos/firework-alpha.webm" type="video/webm">
+    </video>
+
+</div>
+
+    <div class="confetti-container">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+    <div class="finalContent">
+
+        <div class="finalStars">
+            ✨ ✨ ✨
+        </div>
+
+        <p class="sectionLabel">
+            ONE LAST THING...
+        </p>
+
+        <h2>
+            HAPPY BIRTHDAY
+        </h2>
+
+        <h3>
+            MY BEST FRIEND ❤️
+        </h3>
+
+        <p class="finalMessage">
+            No matter where life takes us,
+            some friendships are meant to stay forever.
+        </p>
+
+        <div class="finalCake">
+            🎂
+        </div>
+
+        <p class="finalWish">
+            May every dream you have
+            become a beautiful reality.
+        </p>
+
+        <div class="finalHeart">
+            ❤️
+        </div>
+
+    </div>
+
+</section>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
